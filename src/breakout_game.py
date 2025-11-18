@@ -116,6 +116,23 @@ class breakout():
                 xspeed=-xspeed
             if ballrect.top<0:
                 yspeed=-yspeed
+
+            #counting lives
+            if ballrect.bottom>height:
+                lives-=1
+                xspeed=xspeed_init*random.choice([-1,1])
+                yspeed=yspeed_init*random.choice([-1,1])
+                ballrect.center=(width//2,400)
+                #game_over
+                if lives==0:
+                    msg=pygame.font.Font(None,70).render("Game Ovar",True,(0,255,255))
+                    msgrect=msg.get_rect()
+                    msgrect=msgrect.move(width/2-(msgrect.center[0]),height/3)
+                    #or
+                    # msgrect.centerx = width // 2
+                    # msgrect.top = height // 3
+                    screen.blit(msg,msgrect)
+                    pygame.display.flip()
             
 
                  
