@@ -34,3 +34,33 @@ class Wall():
             xpos+=self.bricka
 
 
+class breakout():
+    def main(self):
+        max_lives=5
+        bat_speed=8
+        score=0
+        width=900
+        height=700
+        pygame.init()
+        pygame.mixer.init()
+        pygame.display.set_caption("Breakout_Game")
+        screen=pygame.display.set_mode((width,height))
+        #ball
+        xspeed_init=6
+        yspeed_init=6
+        ballpic=pygame.image.load("../assets/images/ball.png").convert_alpha
+        ball_size=32
+        ball=pygame.transform.smoothscale(ballpic,(ball_size,ball_size))
+        ballrect=ball.get_rect(center=(width//2,400))
+        #bat
+        bat=pygame.image.load("../assets/images/bat.jpg").convert
+        batrect=bat.get_rect()
+        #lives
+        heartpic=pygame.image.load("../assets/images/heart.png").convert_alpha()
+        heart=pygame.transform.smoothscale(heartpic,(30,30))
+        #sound
+        sound=pygame.mixer.Sound("../assets/sound/Blip_1-Surround-147.wav")
+        sound.set_volume(1.0)
+        #wall_class
+        wall=Wall()
+        wall.build_wall(width)
