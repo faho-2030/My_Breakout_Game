@@ -64,7 +64,7 @@ class breakout():
         #wall_class
         wall=Wall()
         wall.build_wall(width)
-        
+
         #while
         xspeed=xspeed_init 
         yspeed=yspeed_init
@@ -106,3 +106,16 @@ class breakout():
                     batrect = batrect.move(bat_speed, 0)
                     if batrect.right>width:
                         batrect.right=width
+
+            #ball movement
+            ballrect=ballrect.move(xspeed,yspeed)
+            if ballrect.colliderect(batrect):
+                yspeed=-abs(yspeed)
+                sound.play(0)
+            if ballrect.right>width or ballrect.left<0:
+                xspeed=-xspeed
+            if ballrect.top<0:
+                yspeed=-yspeed
+            
+
+                 
