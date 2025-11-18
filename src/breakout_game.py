@@ -64,3 +64,45 @@ class breakout():
         #wall_class
         wall=Wall()
         wall.build_wall(width)
+        
+        #while
+        xspeed=xspeed_init 
+        yspeed=yspeed_init
+        lives=max_lives
+        clock=pygame.time.Clock()
+        run=True
+        paused=False
+        batrect=batrect.move((width/2)-(batrect.width/2),height-20)
+        while run:
+            clock.tick(40)
+            #mouse_click
+            mouse_pos=pygame.mouse.get_pos()
+            mouse_click=pygame.mouse.get_pressed()
+            if mouse_click[0] and button_rect.collidepoint(mouse_pos):
+                paused=not paused
+                pygame.time.delay(200)
+
+            #keyboard
+            for event in pygame.event.get():
+                if event.type==pygame.QUIT:
+                    pygame.quit()
+                    sys.exit()
+                if event.type==pygame.KEYDOWN:
+                    if event.key==pygame.K_LEFT:
+                        batrect=batrect.move(-bat_speed,0)
+                        if batrect.left<0:
+                            batrect.left=0
+                    if event.key==pygame.K_RIGHT:
+                        batrect=batrect.move(bat_speed,0)
+                        if batrect.right<width:
+                            batrect.right=width
+            if not paused:
+                pressed=pygame.key.get_pressed()
+                if pressed[pygame.K_LEFT]:
+                    batrect = batrect.move(-bat_speed, 0)
+                    if batrect.left < 0:
+                        batrect.left = 0
+                if pressed[pygame.K_RIGHT]:
+                    batrect = batrect.move(bat_speed, 0)
+                    if batrect.right>width:
+                        batrect.right=width
