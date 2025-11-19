@@ -111,7 +111,7 @@ class breakout():
             ballrect=ballrect.move(xspeed,yspeed)
             if ballrect.colliderect(batrect):
                 yspeed=-abs(yspeed)
-                sound.play(0)
+                
             if ballrect.right>width or ballrect.left<0:
                 xspeed=-xspeed
             if ballrect.top<0:
@@ -151,6 +151,24 @@ class breakout():
                             ballrect.center=(width//2,400)
                             xspeed=xspeed_init * random.choice([-1, 1])
                             yspeed = yspeed_init * random.choice([-1, 1])
-                            break            
+                            break  
+            #collision between ball and wall
+            index=ballrect.collidelist(wall.brickrect)
+            if index !=-1:
+                if ballrect.center[0]< wall.brickrect[index].left or ballrect.center[0]>wall.brickrect[index].right:
+                    xspeed=-xspeed
+                else:
+                    yspeed=-yspeed
+                sound.play(0)
+                wall.brickrect[index:index+1]=[]
+                score+=10
+                if wall.brickrect==[]:
+                    wall.build_wall(width)
+                    xspeed=xspeed_init* random.choice([-1, 1])
+                    yspeed=yspeed_init* random.choice([-1, 1])
+                    ballrect.center=width//2,400
+
+            
+                           
 
                  
