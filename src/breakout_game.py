@@ -168,7 +168,28 @@ class breakout():
                     yspeed=yspeed_init* random.choice([-1, 1])
                     ballrect.center=width//2,400
 
-            
+            #game screen
+            screen.fill((0,0,0))
+            for i in range(len(wall.brickrect)):
+                screen.blit(wall.brick,wall.brickrect[i])
+            for i in range(lives):
+                screen.blit(heart,10+i*25,10)
+            screen.blit(ball,ballrect)
+            screen.blit(bat,batrect)
+            scoretext=pygame.font.Font(None,40).render(str(score),True,(0,255,255))
+            scoretextrect=scoretext.get_rect()
+            scoretextrect=scoretextrect.move(width-scoretextrect.right,0)
+            screen.blit(scoretext,scoretextrect)
+            pygame.draw.rect(screen,(100,100,200),button_rect)
+            if paused:
+                pygame.draw.playgon(screen,(0,0,0),[(button_xpos+20, button_ypos+10), (button_xpos+40, button_ypos+20), (button_xpos+20, button_ypos+30)])
+            else:
+                pygame.draw.rect(screen, (0,0,0), (button_xpos+18, button_ypos+10, 6, 20))
+                pygame.draw.rect(screen, (0,0,0), (button_xpos+36, button_ypos+10, 6, 20))
+            pygame.display.flip()
+
+br=breakout()
+br.main()
                            
 
                  
