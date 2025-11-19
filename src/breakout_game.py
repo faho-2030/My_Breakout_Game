@@ -133,6 +133,24 @@ class breakout():
                     # msgrect.top = height // 3
                     screen.blit(msg,msgrect)
                     pygame.display.flip()
-            
+
+                    #restart the game
+                    while True:
+                        for event in pygame.event.get():
+                            if event.type==pygame.QUIT:
+                                pygame.quit()
+                                sys.exit()
+                            if event.type==pygame.KEYDOWN:
+                                if event.key==pygame.K_RETURN:
+                                    restart=True
+                        if restart:
+                            screen.fill((0,0,0))
+                            wall.build_wall(width)
+                            lives=max_lives
+                            score=0
+                            ballrect.center=(width//2,400)
+                            xspeed=xspeed_init * random.choice([-1, 1])
+                            yspeed = yspeed_init * random.choice([-1, 1])
+                            break            
 
                  
