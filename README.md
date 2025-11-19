@@ -49,7 +49,8 @@ Breakout-Game/
 │   │   ├── brick.jpg
 │   │   └── raket.jpg
 │   └── sounds/
-│       └── Blip_1-Surround-147.wav
+│       ├── Blip_1-Surround-147.wav
+│       └── pop.flac
 │
 ├── README.md
 ├── .gitignore
